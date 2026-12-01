@@ -13,3 +13,6 @@ llama-index-vector-stores-chroma==0.6.0
 llama-index-llms-groq==0.6.1
 feedparser==6.0.12
 llama-index-retrievers-bm25==0.8.0
+requests
+fastapi==0.165.0
+uvicorn==0.54.0

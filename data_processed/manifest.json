@@ -1,0 +1,14 @@
+{
+  "built_at": "2026-11-08T17:26:21+00:00",
+  "arxiv_query": "cat:cs.AI",
+  "papers": 499,
+  "chunks": 38008,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size_words": 250,
+  "chunk_overlap_words": 40,
+  "extra": {
+    "vectors": 38008,
+    "backfilled": true,
+    "note": "describes the pre-existing index built from the notebook"
+  }
+}
