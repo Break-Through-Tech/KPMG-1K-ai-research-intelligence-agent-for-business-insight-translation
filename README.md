@@ -185,11 +185,21 @@ The proposed approach combines **Retrieval-Augmented Generation (RAG)** with **l
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
+While the current prototype successfully retrieves relevant AI research, generates summaries, and provides source-backed business insights, there are still several areas that could be improved with more time and resources.
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+- **Improve multi-turn conversations:** The current system treats each question as a separate query. A future version could preserve conversation context so users can ask follow-up questions without having to restate the full topic each time.
+
+- **Add user accounts and chat history:** KPMG users could have individual accounts that allow them to save, revisit, and continue previous research conversations and results.
+
+- **Automate data ingestion:** The current prototype works from a fixed set of recently collected arXiv papers stored locally. A production version could use a centralized database and automatically ingest, process, and index newly published research on a regular schedule so the system stays up to date.
+
+- **Improve retrieval for broader questions:** More specific questions generally returned stronger and more focused sources, while broader queries sometimes retrieved less directly relevant results. Additional work on query handling, reranking, and retrieval tuning could improve consistency.
+
+- **Expand evaluation:** The system could be tested on a larger and more diverse benchmark set using retrieval relevance, faithfulness, answer relevance, citation accuracy, and stakeholder feedback to better measure reliability.
+
+- **Expand the research corpus:** Future versions could incorporate additional research repositories or trusted sources beyond arXiv to provide broader coverage and support more comprehensive research synthesis.
+
+- **Continue improving the user experience:** Further testing with KPMG stakeholders could help refine the interface, make citations and source information easier to review, and ensure the final product is useful for non-technical users in real business settings.
 
 ---
 
