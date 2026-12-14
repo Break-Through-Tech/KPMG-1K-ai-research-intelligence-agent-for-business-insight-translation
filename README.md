@@ -1,7 +1,5 @@
 # Business Insight Intelligence Agent: AI Research in an Instant
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
-
 ---
 
 ### 👥 **Team Members**
@@ -19,21 +17,12 @@
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
-- 
+- Achieved a working chatbot that outputs accurate responses to user queries, demonstrating its value for providing relevant information for client conversations in KPMG.
 - Developed a RAG-based workflow to retrieve relevant AI research from arXiv in response to natural-language questions.
 - Used a large language model to turn complex academic findings into concise, business-relevant explanations.
-- Preserve paper metadata and provide citations so users can verify claims against original sources.
-- Assess retrieval relevance, citation correctness, summary fidelity and stakeholder usefulness.
-- Treat generated insights as a research support rather than a replacement for professional judgement.
-
-**Project is being developed** 
-**Estimated Date: November end**
+- Preserved paper metadata and provide citations so users can verify claims against original sources.
+- Assessed retrieval relevance, citation correctness, summary fidelity and stakeholder usefulness.
+- Treated generated insights as a research support rather than a replacement for professional judgement.
 
 ---
 
@@ -47,33 +36,44 @@
 * How to access the dataset(s)
 * How to run the notebook or scripts
 
+### Requirements:
+
+Python 3.10 or newer (developed on 3.13) and a free Groq API key.
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Break-Through-Tech/KPMG-1K-ai-research-intelligence-agent-for-business-insight-translation.git
+git clone <repo-url>
 cd KPMG-1K-ai-research-intelligence-agent-for-business-insight-translation
+
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+pip install -r requirements.txt
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Add your API key
 
 ```bash
-python3 -m vent .venv
-source .venv/bin/activate  #macOS/Linux
-#Windows (PowerShell): .venv\Scripts\Activate.psl
+cp .env.example .env
 ```
+Open .env and paste your Groq key after GROQ_API_KEY= with no quotes (i.e. just the key).
 
-### 3. Install dependencies
+### 3. Build the research library
+
 ```bash
-python -m pip install -r requirements.txt
+python -m src.ingest
 ```
+This downloads the 500 most recent arXiv cs.AI papers, extracts and cleans the text, splits it into passages, and builds the search index. It may take 30–40 minutes, as arXiv asks for a 3-second pause between requests.
 
-### 4. Explore the project
+### 4. Start the assistant
+
 ```bash
-- `data/` - project research data and related resources.
-- `notebooks/` - exploratory work and prototype notebook.
-- Challenge-project-Overview.md - challenge background and objectives.
-- Challenge-Project-Setup.md and `Getting-Started-for-Fellows.md` - programme setup guidance
+uvicorn src.api:app --port 8000
+```
+Wait for this line before opening anything, as the first ~15 seconds load the models and keyword index:
+```bash
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
 
@@ -228,9 +228,7 @@ Cite relevant papers, articles, or resources that supported your project.
 
 ---
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
-
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+## 🙏 **Acknowledgements**
 
 We thank **KPMG** and **Break Through Tech AI Studio** for the opportunity to work on an applied AI research challenge. We are grateful to **Lauren Fang**, our KPMG Challenge Advisor, and **Deanna DiMonte**, our AI Studio Coach, for their guidance and support throughout the project.
 
