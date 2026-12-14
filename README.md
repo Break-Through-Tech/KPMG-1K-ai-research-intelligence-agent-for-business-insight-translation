@@ -138,12 +138,6 @@ The team's data exploration and preparation plan includes:
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
-
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
-
 The proposed approach combines **Retrieval-Augmented Generation (RAG)** with **large language model summarisation**. Rather than asking an LLM to answer solely from its internal knowledge, the system is intended to retrieve relevant source material and use that evidence to construct its response.
 
 ### Core components
