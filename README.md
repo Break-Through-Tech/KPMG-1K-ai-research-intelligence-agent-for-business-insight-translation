@@ -110,29 +110,43 @@ flowchart TD
 
 ## 📊 **Data Exploration**
 
-**You might consider describing the following (as applicable):**
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+**Primary Source:** [arXiv](https://arxiv.org/), specifically the Artificial Intelligence research category (cs.AI).
 
-**Potential visualizations to include:**
+### Dataset Overview
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+The project uses academic AI research papers and their associated metadata to support a Retrieval-Augmented Generation (RAG) system.
 
+- **Research papers:** 499
+- **Research passages:** 38,008
+- **Original format:** PDF documents and arXiv metadata
+- **Processed formats:** JSONL and Parquet
+- **Data type:** Unstructured research text and structured metadata
+- **Metadata:** Paper titles, authors, arXiv identifiers, and page numbers
 
-**Primary source:** [arXiv](https://arxiv.org/), particularly its artificial intelligence research collection.
+### Data Exploration and Preprocessing
 
-The project works with research-paper text and associated metadata. Potential metadata fields include titles, authors, publication information and source identifiers. The arXiv API can provide Atom/XML metadata, while paper content requires appropriate retrieval and text extraction.
+- Automated the collection and downloading of AI research papers from arXiv.
+- Examined document formats, available metadata, and overall data quality.
+- Cleaned extracted text by removing unnecessary symbols and correcting formatting issues.
+- Checked for duplicate entries, empty passages, and missing information.
+- Divided research papers into 250-word passages with a 40-word overlap to preserve context.
+- Generated text embeddings using the BAAI/bge-small-en-v1.5 embedding model.
+- Stored processed research in JSONL and Parquet formats and indexed embeddings in ChromaDB for efficient retrieval.
 
-The team's data exploration and preparation plan includes:
+### Key Insights
 
-- Inspecting paper formats, available fields, missing metadata and data quality.
-- Identifying duplicate papers and different versions of the same work.
-- Cleaning extracted text, including artefacts from academic formatting and mathematical notation.
-- Analysing paper length, structure, topic coverage and publication patterns to guide chunking.
-- Splitting documents into retrievable passages while retaining source metadata for citation generation.
+- Dividing large research papers into smaller passages made the information easier to retrieve.
+- Preserving source metadata allowed the system to provide research citations, page numbers, and links to original papers.
+- Semantic similarity alone did not always guarantee that retrieved information supported the user's question.
+- Combining different retrieval methods and refining prompts helped produce more relevant and structured responses.
+
+### Challenges and Limitations
+
+- Extracting clean text from academic PDFs containing mathematical notation, tables, and complex formatting.
+- Distinguishing relevant research evidence from passages that only appeared related to the question.
+- Maintaining accurate source references throughout the retrieval and response generation process.
+- Ensuring AI-generated business insights were supported by the available research rather than unsupported assumptions.
 
 ---
 
