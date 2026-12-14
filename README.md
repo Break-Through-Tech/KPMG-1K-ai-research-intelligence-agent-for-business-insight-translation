@@ -94,6 +94,7 @@ Academic papers often contain valuable advances, but translating technical metho
 
 ### Proposed workflow
 
+```mermaid
 flowchart TD
     A[AI research papers and metadata from arXiv] --> B[Text extraction and preprocessing]
     B --> C[Chunking and metadata preservation]
@@ -103,6 +104,7 @@ flowchart TD
     E --> F[LLM-based summarisation and insight translation]
     F --> G[Business-oriented response with citations]
     G --> H[Evaluation and human review]
+```
 
 ### Project milestones
 
