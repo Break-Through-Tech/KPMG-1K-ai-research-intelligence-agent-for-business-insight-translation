@@ -1,7 +1,5 @@
 # Business Insight Intelligence Agent: AI Research in an Instant
 
----
-
 ### 👥 **Team Members**
 
 **Example:**
@@ -27,14 +25,6 @@
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
-
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
-
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
 
 ### Requirements:
 
