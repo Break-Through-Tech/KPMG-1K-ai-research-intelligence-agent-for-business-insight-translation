@@ -168,18 +168,42 @@ The proposed approach combines **Retrieval-Augmented Generation (RAG)** with **l
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
+We evaluated our RAG pipeline to understand how effectively it retrieves relevant AI research and transforms it into reliable, business-focused insights.
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+### Retrieval Performance
 
-**Potential visualizations to include:**
+Our evidence-aware ranking refinement improved the ordering of retrieved research passages.
 
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+| Evaluation Metric | Original | Refined |
+|---|---:|---:|
+| Mean nDCG@5 | 0.669 | **0.907** |
+| Retrieval relevance | 9/10 | **10/10** |
+| Answer correctness | 4/10 | **6/10** |
+| Answer completeness | **9/10** | 7/10 |
+| Source support | 4/10 | 4/10 |
 
+**Ranking quality improved by 35.6%** in our offline evaluation using preliminary relevance labels. The answer-quality scores come from a separate six-question live assessment.
 
+```mermaid
+xychart-beta
+    title "Research Ranking Improvement (nDCG@5)"
+    x-axis ["Original", "Refined"]
+    y-axis "nDCG@5" 0 --> 1
+    bar [0.669, 0.907]
+```
 
+### Key Findings
+
+- **Better ranking, better evidence prioritisation:** Refinement increased mean nDCG@5 from 0.669 to 0.907 across five evaluation questions.
+- **Relevance goes beyond similarity:** Only 8 of 25 initially evaluated passages provided directly useful evidence, highlighting the limitations of semantic matching alone.
+- **Improved retrieval does not guarantee better answers:** Correctness improved, but completeness declined, demonstrating the need to evaluate retrieval and generation separately.
+- **Source verification matters:** Both versions correctly withheld an unsupported financial-savings figure. However, source-support scores remained unchanged, showing that citations still require careful verification.
+
+### Evaluation Limitations
+
+These results come from small, exploratory evaluations using AI-assisted judgements. The ranking improvement was measured by reranking existing candidate passages rather than retrieving new documents.
+
+For detailed methodology, experiments and evaluation outputs, see our [Evaluation Report](data_processed/rag_final_evaluation/evaluation_report.md) and [Retrieval Refinement Report](KPMG_1K_Refinement/REFINEMENT_REPORT.md).
 
 ---
 
