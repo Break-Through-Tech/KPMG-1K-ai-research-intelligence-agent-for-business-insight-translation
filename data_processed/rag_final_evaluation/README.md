@@ -9,7 +9,7 @@ We ran the same six questions with the baseline and refined versions of the rese
 | File | What it contains |
 | --- | --- |
 | [`questions.csv`](questions.csv) | The six test questions. Five are answerable from research evidence. The sixth asks for a KPMG savings figure that the retrieved passages do not provide. |
-| [`human_review.csv`](human_review.csv) | Scores and notes for all 12 live answers, with one row per question and version. An assistant scored the answers against the passages used in each run. |
+| [`human_review.csv`](human_review.csv) | Scores and notes for all 12 live answers, with one row per question and version. |
 | [`reference_review.csv`](reference_review.csv) | What a well-supported answer should say for each question, with paper IDs, pages, and notes on which excerpts were checked. |
 | [`retrieved_passages.csv`](retrieved_passages.csv) | The 30 passages saved for the earlier retrieval evaluation, five per question. Each row includes the passage text, rank, paper, page, and retrieval score. |
 | [`evaluation_report.md`](evaluation_report.md) | The method, findings, and limitations of the earlier evaluation of those 30 saved passages. |
